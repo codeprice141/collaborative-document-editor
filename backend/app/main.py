@@ -83,6 +83,12 @@ app.add_middleware(
 # Top-level direct GET /health endpoint
 app.add_api_route("/health", health_check, methods=["GET"], tags=["health"], summary="Root Health Check")
 
+# Ultra-lightweight keep-alive ping endpoint (for UptimeRobot / cron pinger to prevent Render sleep)
+@app.get("/ping", summary="Keep-Alive Ping", tags=["health"])
+def ping():
+    """Ultra-fast keep-alive endpoint that prevents free-tier spin-down with zero DB overhead."""
+    return {"status": "pong"}
+
 # Prometheus Metrics Scraping Endpoint
 @app.get("/metrics", summary="Prometheus Metrics")
 def prometheus_metrics():
