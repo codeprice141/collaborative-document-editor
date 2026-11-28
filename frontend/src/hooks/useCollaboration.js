@@ -282,13 +282,15 @@ export function useCollaboration(docId, onRemoteDraw, onRemoteComment) {
 
         ws.onclose = () => {
           if (!isMountedRef.current) return;
-          setConnectionStatus("disconnected");
-          // Schedule auto-reconnect with exponential backoff (max 10s)
-          const delay = backoffRef.current;
-          backoffRef.current = Math.min(delay * 1.5, 10000);
+          // Schedule auto-reconnect with exponential backoff and randomized jitter to prevent thundering herd
+          const baseDelay = backoffRef.current;
+          const jitter = Math.floor(Math.random() * 1000);
+          const totalDelay = Math.min(baseDelay + jitter, 15000);
+          backoffRef.current = Math.min(baseDelay * 1.5, 12000);
+
           reconnectTimeoutRef.current = setTimeout(() => {
             if (isMountedRef.current) connect();
-          }, delay);
+          }, totalDelay);
         };
       } catch (err) {
         console.error("Failed to create WebSocket:", err);

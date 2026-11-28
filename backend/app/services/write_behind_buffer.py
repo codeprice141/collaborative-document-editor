@@ -38,7 +38,7 @@ class WriteBehindBuffer:
                 if doc:
                     if content is not None:
                         doc.content = content
-                    if version > 0:
+                    if version > 0 and version >= (doc.version or 0):
                         doc.version = version
                     if drawing_data is not None:
                         doc.drawing_data = drawing_data

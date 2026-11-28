@@ -65,7 +65,7 @@ class Settings(BaseSettings):
 
     # Redis Connection & Feature Flag
     REDIS_URL: str = "redis://localhost:6379/0"
-    USE_REDIS_PUBSUB: bool = False
+    USE_REDIS_PUBSUB: bool = True
 
 
 settings = Settings()

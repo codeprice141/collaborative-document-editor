@@ -119,7 +119,7 @@ async def main():
     async with httpx.AsyncClient(base_url=BASE_URL) as client:
         res = await client.get(f"/api/v1/documents/{doc_id}", headers={"Authorization": f"Bearer {token_a}"})
         final_doc = res.json()
-        print(f"\n🎉 Final Converged Document State (v{final_doc['version']}):")
+        print(f"\n[+] Final Converged Document State (v{final_doc['version']}):")
         print(f"\"{final_doc['content']}\"")
         print("=== Simulation Finished Successfully! ===")
 
