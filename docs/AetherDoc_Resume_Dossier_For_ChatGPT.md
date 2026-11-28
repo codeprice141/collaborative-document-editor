@@ -1,9 +1,9 @@
-# ⚡ AETHERDOC — Technical Project Dossier & Executive Resume Guide
+#  AETHERDOC — Technical Project Dossier & Executive Resume Guide
 > **Document Purpose:** Complete technical dossier designed to be uploaded as a PDF or copy-pasted into **ChatGPT / Claude / LLMs** to generate high-impact, FAANG-ready resume bullet points, cover letters, and system design interview stories.
 
 ---
 
-## 📋 Executive Project Profile & Metadata
+##  Executive Project Profile & Metadata
 
 | Metadata Field | Specification / Value |
 | :--- | :--- |
@@ -20,7 +20,7 @@
 
 ---
 
-## 🎯 1. Executive Quantitative Impact Metrics (Google XYZ Formula)
+##  1. Executive Quantitative Impact Metrics (Google XYZ Formula)
 *Use these metrics to demonstrate measurable engineering outcomes ("Accomplished [X] as measured by [Y] by doing [Z]"):*
 
 1. **Real-Time Concurrency & Data Integrity**:
@@ -50,7 +50,7 @@
 
 ---
 
-## 💼 2. Curated FAANG-Grade Resume Bullet Points
+##  2. Curated FAANG-Grade Resume Bullet Points
 
 ### A. Full-Stack & Senior Software Engineering Focus
 - **Architected a real-time collaborative workspace** unifying rich-text prose (TipTap/ProseMirror) and vector illustration (Excalidraw) into an integrated room engine, eliminating tool-switching overhead for cross-functional engineering teams.
@@ -73,7 +73,7 @@
 
 ---
 
-## 🔬 3. Deep Technical Foundations: Why CRDT (Yjs/YATA) over OT?
+##  3. Deep Technical Foundations: Why CRDT (Yjs/YATA) over OT?
 
 | Property | Operational Transformation (OT) | AetherDoc Yjs CRDT (YATA Algorithm) |
 | :--- | :--- | :--- |
@@ -84,7 +84,7 @@
 
 ---
 
-## 🏆 4. Five Real-World Engineering War Stories (STAR Format)
+##  4. Five Real-World Engineering War Stories (STAR Format)
 
 ### Story 1: The ContentEditable Cursor Jumping Disaster (ProseMirror Migration)
 - **Situation:** Early prototypes used raw `<div contenteditable>` with `document.execCommand` for text formatting.
@@ -118,7 +118,7 @@
 
 ---
 
-## 🤖 5. Master Prompts to Copy & Paste into ChatGPT
+##  5. Master Prompts to Copy & Paste into ChatGPT
 
 ### Master Prompt 1: Generate a 1-Page FAANG-Ready Resume
 ```text

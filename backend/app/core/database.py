@@ -12,13 +12,25 @@ db_url = settings.DATABASE_URL
 if db_url.startswith("postgres://"):
     db_url = db_url.replace("postgres://", "postgresql://", 1)
 
-# SQLAlchemy Engine
-# pool_pre_ping checks connection liveness before handing out connections
+# SQLAlchemy Engine with connection pool tuning for high concurrency
+connect_args = {}
+engine_kwargs = {"pool_pre_ping": True}
+
+if "sqlite" in db_url:
+    connect_args["check_same_thread"] = False
+else:
+    connect_args["client_encoding"] = "utf8"
+    engine_kwargs.update({
+        "pool_size": 30,
+        "max_overflow": 50,
+        "pool_recycle": 1800,
+        "pool_timeout": 30,
+    })
+
 engine = create_engine(
     db_url,
-    pool_pre_ping=True,
-    pool_size=10,
-    max_overflow=20,
+    connect_args=connect_args,
+    **engine_kwargs
 )
 
 # Session factory for standard request-response lifecycles

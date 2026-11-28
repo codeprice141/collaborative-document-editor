@@ -4,7 +4,7 @@ FastAPI modular monolith backend service for the Real-time Collaborative Documen
 
 ---
 
-## 🛠️ Tech Stack (Phase 1 Foundation)
+##  Tech Stack (Phase 1 Foundation)
 - **Framework:** FastAPI (Python 3.10+)
 - **ASGI Server:** Uvicorn
 - **ORM & Migrations:** SQLAlchemy 2.0, Alembic
@@ -14,7 +14,7 @@ FastAPI modular monolith backend service for the Real-time Collaborative Documen
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### 1. Environment Setup
 Copy the `.env.example` file to `.env`:
@@ -53,7 +53,7 @@ The service will be available at:
 
 ---
 
-## 🧪 Running Automated Tests
+##  Running Automated Tests
 Run tests using pytest:
 ```bash
 pytest
@@ -65,7 +65,7 @@ pytest -v
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 ```
 backend/
 ├── app/

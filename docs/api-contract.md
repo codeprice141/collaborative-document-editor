@@ -4,7 +4,7 @@
 
 ---
 
-## 🔐 1. Authentication Endpoints
+##  1. Authentication Endpoints
 
 ### Register User
 - **POST** `/auth/register`
@@ -58,7 +58,7 @@
 
 ---
 
-## 📄 2. Document Endpoints
+##  2. Document Endpoints
 
 ### Create Document
 - **POST** `/documents/`
@@ -142,7 +142,7 @@
 
 ---
 
-## 🕒 3. Snapshot & Revision History Endpoints
+##  3. Snapshot & Revision History Endpoints
 
 ### Create Snapshot Checkpoint
 - **POST** `/documents/{id}/snapshots`

@@ -30,14 +30,14 @@ const STARTER_TEMPLATES = [
     name: 'Meeting Notes',
     icon: Calendar,
     defaultTitle: 'Meeting Notes',
-    content: '<h2>🎯 Meeting Agenda</h2><p>Brief description of today\'s focus.</p><h2>📝 Discussion Notes</h2><ul><li>Point 1</li><li>Point 2</li></ul><h2>✅ Action Items</h2><ul><li>Follow up with team</li></ul>',
+    content: '<h2>Meeting Agenda</h2><p>Brief description of today\'s focus.</p><h2>Discussion Notes</h2><ul><li>Point 1</li><li>Point 2</li></ul><h2>Action Items</h2><ul><li>Follow up with team</li></ul>',
   },
   {
     id: 'spec',
     name: 'Project Spec',
     icon: FileCode,
     defaultTitle: 'Project Spec',
-    content: '<h2>📋 Project Overview</h2><p>Summary of goals, target users, and key outcomes.</p><h2>🎯 Objectives & Success Metrics</h2><ul><li>Metric 1</li><li>Metric 2</li></ul><h2>🛠️ Technical Architecture</h2><p>Core stack and system design notes.</p>',
+    content: '<h2>Project Overview</h2><p>Summary of goals, target users, and key outcomes.</p><h2>Objectives & Success Metrics</h2><ul><li>Metric 1</li><li>Metric 2</li></ul><h2>Technical Architecture</h2><p>Core stack and system design notes.</p>',
   },
 ];
 

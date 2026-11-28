@@ -4,14 +4,14 @@ A Google Docs-style real-time collaborative document editor built with **FastAPI
 
 ---
 
-## 👥 Team & Responsibilities
+##  Team & Responsibilities
 - **Member 1:** Backend Architecture, PostgreSQL / Schemas, Auth APIs, Document CRUD, WebSocket Server, Synchronization Engine (Server), Redis Presence & Scaling, Backend & Load Testing.
 - **Member 2:** Frontend Application, React Layouts & Routing, Editor UI, WebSocket Client Integration, Presence & Cursors UI, Frontend Testing.
 - **Shared:** System Architecture, API & WebSocket Contracts, Synchronization Protocol Design, Pull Request Reviews.
 
 ---
 
-## 🗺️ Phased Roadmap
+##  Phased Roadmap
 - [x] **Phase 1: Foundation** (FastAPI + PostgreSQL + Docker Compose + /health | React foundation + routes)
 - [ ] **Phase 2: Authentication** (JWT login/register API & UI)
 - [ ] **Phase 3: Documents & Permissions** (Document CRUD, viewer/editor roles)
@@ -27,7 +27,7 @@ A Google Docs-style real-time collaborative document editor built with **FastAPI
 
 ---
 
-## ⚡ Quickstart (Phase 1 Foundation)
+##  Quickstart (Phase 1 Foundation)
 
 ### Prerequisites
 - Docker & Docker Compose
@@ -67,7 +67,7 @@ pytest -v
 
 ---
 
-## 📜 Development Rules
+##  Development Rules
 1. Never develop directly on `main`. Create feature branches (`feature/backend-foundation`, `feature/auth-api`, etc.).
 2. Every feature goes through a Pull Request and requires partner review.
 3. Every phase must have passing automated tests before moving to the next phase.

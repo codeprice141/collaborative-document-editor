@@ -1,10 +1,10 @@
-# 🎨 Member 2 (Frontend) Complete Guide & Handoff
+#  Member 2 (Frontend) Complete Guide & Handoff
 
 Welcome, Member 2! The entire backend, real-time sync engine, WebSocket rooms, PostgreSQL database, and security layers have been built, verified, and benchmarked by Member 1.
 
 ---
 
-## ⚡ 1. How to Run Backend Locally
+##  1. How to Run Backend Locally
 Make sure PostgreSQL is running:
 ```bash
 docker start collaborative_doc_postgres
@@ -15,11 +15,11 @@ Run the FastAPI backend server:
 cd collaborative-document-editor
 bash scripts/run_dev.sh
 ```
-Check Interactive API Swagger Docs: 👉 [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)
+Check Interactive API Swagger Docs:  [http://localhost:8000/api/v1/docs](http://localhost:8000/api/v1/docs)
 
 ---
 
-## 🚀 2. Frontend Technology Recommendations
+##  2. Frontend Technology Recommendations
 - **Build Tool:** Vite + React (TypeScript or JavaScript)
 - **Styling:** Tailwind CSS + Lucide Icons (or standard CSS)
 - **Routing:** React Router v6 (`react-router-dom`)
@@ -29,7 +29,7 @@ Check Interactive API Swagger Docs: 👉 [http://localhost:8000/api/v1/docs](htt
 
 ---
 
-## 🧭 3. Target Frontend Pages & Routes
+##  3. Target Frontend Pages & Routes
 
 | Route | Page Component | Purpose |
 | :--- | :--- | :--- |
@@ -40,7 +40,7 @@ Check Interactive API Swagger Docs: 👉 [http://localhost:8000/api/v1/docs](htt
 
 ---
 
-## 🔌 4. Ready-to-Use Frontend Code Snippets
+##  4. Ready-to-Use Frontend Code Snippets
 
 ### A. API Client (`src/services/api.js` or `.ts`)
 ```javascript
@@ -274,7 +274,7 @@ export function useCollaboration(docId) {
 
 ---
 
-## 📋 5. Member 2 Step-by-Step Task Checklist
+##  5. Member 2 Step-by-Step Task Checklist
 
 - [ ] **Step 1: Frontend Setup**
   - Initialize React app with Vite: `npm create vite@latest frontend -- --template react` (or `react-ts`)

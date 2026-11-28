@@ -15,6 +15,16 @@ from app.models.comment import DocumentComment, DocumentCommentReply
 from app.models.document import Document, DocumentCollaborator, DocumentSnapshot, DocumentOperation
 from app.models.user import User
 
+import sys
+
+# Ensure UTF-8 output stream encoding to safely handle emojis without charmap encoding errors
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 # Configure structured logging
 logging.basicConfig(
     level=settings.LOG_LEVEL,

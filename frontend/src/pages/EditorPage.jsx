@@ -72,7 +72,7 @@ export default function EditorPage() {
 
     if (isMentioned) {
       playNotificationChime();
-      showToast(`💬 ${data.sender_name} mentioned you in a comment!`, 'info');
+      showToast(`${data.sender_name} mentioned you in a comment!`, 'info');
       setShowComments(true);
       setUnreadCommentsCount(0);
     } else {

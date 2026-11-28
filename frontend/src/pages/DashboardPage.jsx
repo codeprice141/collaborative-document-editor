@@ -147,13 +147,13 @@ export default function DashboardPage() {
           ...prev.filter((d) => d.id !== payload.document.id),
         ]);
         showToast(
-          payload.message || `🎉 Added as ${payload.role} to "${payload.document.title}"!`,
+          payload.message || `Added as ${payload.role} to "${payload.document.title}"!`,
           'success'
         );
       }
     },
     onMention: (payload) => {
-      showToast(payload.message || '💬 You were mentioned in a document!', 'info');
+      showToast(payload.message || 'You were mentioned in a document!', 'info');
     },
   });
 

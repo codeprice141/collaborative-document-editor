@@ -1,4 +1,4 @@
-# ⚡ AETHERDOC — Master System Architecture & Engineering Deep-Dive
+#  AETHERDOC — Master System Architecture & Engineering Deep-Dive
 > **Document Classification:** Enterprise Distributed Systems Architecture & Production Runbook  
 > **Target Audience:** Core Engineering Team, Staff/Principal Systems Architects, DevOps & SRE  
 > **System Name:** AetherDoc (Collaborative Real-Time Document & Canvas Cloud)  
@@ -7,7 +7,7 @@
 
 ---
 
-## 📑 TABLE OF CONTENTS
+##  TABLE OF CONTENTS
 1. [Executive Vision, Product Strategy & The "Why"](#1-executive-vision-product-strategy--the-why)
 2. [End-to-End High-Level System Architecture](#2-end-to-end-high-level-system-architecture)
 3. [Real-Time Concurrency Control: CRDT vs OT Deep Dive](#3-real-time-concurrency-control-crdt-vs-ot-deep-dive)
@@ -581,10 +581,10 @@ This section is designed for senior engineers and architects preparing for Staff
 
 ---
 
-### ❓ Question 1: System Design Foundations
+###  Question 1: System Design Foundations
 > **"Design a real-time collaborative document editor like Google Docs or Notion. How would you choose between Operational Transformation (OT) and Conflict-Free Replicated Data Types (CRDTs) for an enterprise scale system?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "Choosing between OT and CRDT is a fundamental tradeoff between **server complexity vs network/storage overhead**, and **centralized sequencing vs local-first autonomy**.
 
 1. **Operational Transformation (OT):**
@@ -600,10 +600,10 @@ For modern cloud-first and mobile architectures, **CRDTs (specifically state-vec
 
 ---
 
-### ❓ Question 2: Concurrency & Mathematical Convergence
+###  Question 2: Concurrency & Mathematical Convergence
 > **"In Yjs, how does the YATA algorithm guarantee convergence without a central coordinator when two clients concurrently insert text at the exact same location?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "YATA models the document as a doubly linked list of `Item` blocks. Each item has an immutable unique identifier `ID = (client_id, clock)`, as well as immutable references to its original left and right neighbors (`originLeft`, `originRight`).
 
 When two clients concurrently insert between the same two items $L$ and $R$:
@@ -617,10 +617,10 @@ When two clients concurrently insert between the same two items $L$ and $R$:
 
 ---
 
-### ❓ Question 3: Database & Write Saturation
+###  Question 3: Database & Write Saturation
 > **"If 100 users are actively editing a single document simultaneously, generating 1,000 keystrokes per second, how do you prevent your database from collapsing under write contention?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "You must **strictly decouple the real-time operational path from the durability persistence path**.
 
 1. **Hot Path (In-Memory & Ephemeral):**
@@ -639,10 +639,10 @@ When two clients concurrently insert between the same two items $L$ and $R$:
 
 ---
 
-### ❓ Question 4: Network Partitions & Split-Brain
+###  Question 4: Network Partitions & Split-Brain
 > **"What happens during a network partition where User A and User B in New York edit a document for 2 hours while User C and User D in London edit the same document, completely disconnected? What happens when the link restores?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "In an OT architecture, merging two diverging 2-hour branches requires a monumental transformation log playback that frequently causes server lockup or rejected edits.
 
 In our CRDT architecture:
@@ -657,10 +657,10 @@ In our CRDT architecture:
 
 ---
 
-### ❓ Question 5: Ephemeral Presence & Cursor Scaling
+###  Question 5: Ephemeral Presence & Cursor Scaling
 > **"How do you implement real-time collaborative cursors and selection highlights for 50 users without flooding the network?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "Collaborative cursors must never be treated as persistent document data. They belong to the **Ephemeral Awareness Protocol**.
 
 1. **Separation of State:**
@@ -673,10 +673,10 @@ In our CRDT architecture:
 
 ---
 
-### ❓ Question 6: Horizontal Scaling to 1,000,000 Concurrent Rooms
+###  Question 6: Horizontal Scaling to 1,000,000 Concurrent Rooms
 > **"FastAPI runs on a single node. How would you scale this architecture horizontally to handle 100,000 active rooms across a global cluster of 50 backend instances?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 ```
                GLOBAL ANYCAST ROUTE (Cloudflare)
                              │
@@ -706,10 +706,10 @@ In our CRDT architecture:
 
 ---
 
-### ❓ Question 7: Security & Payload Poisoning
+###  Question 7: Security & Payload Poisoning
 > **"How do you prevent a malicious client from connecting to the WebSocket and injecting corrupted binary frames or malicious HTML/XSS into the document?"**
 
-#### 💡 Architect Answer:
+####  Architect Answer:
 "Security in real-time CRDT systems must be enforced at three distinct layers:
 
 1. **Handshake Authentication & Room RBAC:**
