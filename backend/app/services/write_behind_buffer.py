@@ -27,14 +27,10 @@ class WriteBehindBuffer:
             new_drawing = drawing_data if drawing_data is not None else existing[3]
             self._dirty_documents[doc_id] = (new_content, version, datetime.now(timezone.utc), new_drawing)
 
-    def flush_all(self):
-        """Flushes all dirty documents to PostgreSQL synchronously."""
-        with self._lock:
-            if not self._dirty_documents:
-                return
-            to_flush = dict(self._dirty_documents)
-            self._dirty_documents.clear()
-
+    def _flush_items(self, to_flush: Dict[int, tuple]):
+        """Persists a mapping of dirty document entries to PostgreSQL."""
+        if not to_flush:
+            return
         db: Session = SessionLocal()
         try:
             for doc_id, (content, version, updated_at, drawing_data) in to_flush.items():
@@ -55,31 +51,21 @@ class WriteBehindBuffer:
         finally:
             db.close()
 
+    def flush_all(self):
+        """Flushes all dirty documents to PostgreSQL synchronously."""
+        with self._lock:
+            if not self._dirty_documents:
+                return
+            to_flush = dict(self._dirty_documents)
+            self._dirty_documents.clear()
+        self._flush_items(to_flush)
+
     def flush_document(self, doc_id: int):
         """Immediately flushes a specific document to DB if dirty (e.g. on client disconnect)."""
         with self._lock:
             entry = self._dirty_documents.pop(doc_id, None)
-        if not entry:
-            return
-        content, version, updated_at, drawing_data = entry
-        db: Session = SessionLocal()
-        try:
-            doc = db.query(Document).filter(Document.id == doc_id).first()
-            if doc:
-                if content is not None:
-                    doc.content = content
-                if version > 0:
-                    doc.version = version
-                if drawing_data is not None:
-                    doc.drawing_data = drawing_data
-                doc.updated_at = updated_at
-                db.commit()
-                logger.info("WriteBehindBuffer: Immediately flushed doc %s to database.", doc_id)
-        except Exception as exc:
-            db.rollback()
-            logger.error("WriteBehindBuffer immediate flush failed for doc %s: %s", doc_id, exc)
-        finally:
-            db.close()
+        if entry:
+            self._flush_items({doc_id: entry})
 
     def get_latest(self, doc_id: int) -> Tuple[Optional[str], Optional[str]]:
         """Returns (latest_content, latest_drawing) from buffer if dirty, else (None, None)."""
